@@ -4,8 +4,6 @@
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）Web 插件：把浏览器 GUI 与 VSCode 打通。
 
-[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/zhili-wang/dsh-open-in-vscode)
-
 ## 功能
 
 ### 工作区一键打开

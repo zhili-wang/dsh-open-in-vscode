@@ -4,8 +4,6 @@
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh) Web plugin that bridges the browser GUI and VSCode.
 
-[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/zhili-wang/dsh-open-in-vscode)
-
 ## Features
 
 ### One-click workspace opening
