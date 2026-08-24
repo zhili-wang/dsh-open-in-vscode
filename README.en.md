@@ -30,12 +30,6 @@ File paths the agent prints open in VSCode on click:
 dsh plugin --profile web add @alex-dsh-plugin/open-in-vscode
 ```
 
-Or install straight from GitHub:
-
-```bash
-dsh plugin --profile web add zhili-wang/dsh-open-in-vscode
-```
-
 Restart `dsh web` to load the plugin. The package ships its own bundle layer, so installing is enough — no manual profile editing.
 
 To override defaults (e.g. pin the editor path), append to `~/.dsh/profiles/web/cordis.patch.yml`:

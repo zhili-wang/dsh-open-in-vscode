@@ -30,12 +30,6 @@
 dsh plugin --profile web add @alex-dsh-plugin/open-in-vscode
 ```
 
-也可以直接从 GitHub 安装：
-
-```bash
-dsh plugin --profile web add zhili-wang/dsh-open-in-vscode
-```
-
 重启 `dsh web` 生效。插件自带 bundle 层，安装即激活，无需手动编辑配置。
 
 如需覆盖默认配置（如指定编辑器路径），在 `~/.dsh/profiles/web/cordis.patch.yml` 追加：
