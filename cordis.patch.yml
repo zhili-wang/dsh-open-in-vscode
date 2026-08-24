@@ -1,6 +1,6 @@
-# dsh-open-in-vscode bundle layer — applied automatically when the package is
+# dsh-open-in-vscode bundle layer - applied automatically when the package is
 # installed into a profile via `dsh plugin add`. A later user-layer row with
 # the same id replaces this row's whole `config`.
 - insert:
     - id: vscode
-      name: 'dsh-open-in-vscode'
+      name: '@alex-dsh-plugin/open-in-vscode'

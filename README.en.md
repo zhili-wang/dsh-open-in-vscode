@@ -27,6 +27,12 @@ File paths the agent prints open in VSCode on click:
 ## Install
 
 ```bash
+dsh plugin --profile web add @alex-dsh-plugin/open-in-vscode
+```
+
+Or install straight from GitHub:
+
+```bash
 dsh plugin --profile web add zhili-wang/dsh-open-in-vscode
 ```
 
