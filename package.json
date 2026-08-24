@@ -1,6 +1,7 @@
 {
   "name": "dsh-open-in-vscode",
   "description": "DeepSeek Harness (dsh) Web plugin: open workspaces in VSCode from the sidebar, and jump chat-referenced files straight into VSCode with line/column support",
+  "author": "Alex",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -37,7 +38,6 @@
     "workspace",
     "file-navigation"
   ],
-  "author": "Alex",
   "license": "MIT",
   "repository": {
     "type": "git",
