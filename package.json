@@ -1,0 +1,55 @@
+{
+  "name": "dsh-open-in-vscode",
+  "description": "DeepSeek Harness (dsh) Web plugin: open workspaces in VSCode from the sidebar, and jump chat-referenced files straight into VSCode with line/column support",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "vscode",
+    "visual-studio-code",
+    "open-in-vscode",
+    "cordis",
+    "cordis-plugin",
+    "ai-coding",
+    "coding-agent",
+    "developer-tools",
+    "editor-integration",
+    "workspace",
+    "file-navigation"
+  ],
+  "author": "Alex",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangzl/dsh-open-in-vscode.git"
+  },
+  "homepage": "https://github.com/wangzl/dsh-open-in-vscode#readme",
+  "bugs": "https://github.com/wangzl/dsh-open-in-vscode/issues",
+  "files": [
+    "lib/index.js",
+    "lib/client.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
