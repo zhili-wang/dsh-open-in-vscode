@@ -44,10 +44,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wangzl/dsh-open-in-vscode.git"
+    "url": "git+https://github.com/zhili-wang/dsh-open-in-vscode.git"
   },
-  "homepage": "https://github.com/wangzl/dsh-open-in-vscode#readme",
-  "bugs": "https://github.com/wangzl/dsh-open-in-vscode/issues",
+  "homepage": "https://github.com/zhili-wang/dsh-open-in-vscode#readme",
+  "bugs": "https://github.com/zhili-wang/dsh-open-in-vscode/issues",
   "files": [
     "cordis.patch.yml",
     "lib/index.js",
