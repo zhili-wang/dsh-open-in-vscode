@@ -4,6 +4,8 @@
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh) Web plugin that bridges the browser GUI and VSCode.
 
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/zhili-wang/dsh-open-in-vscode)
+
 ## Features
 
 ### One-click workspace opening
@@ -25,7 +27,7 @@ File paths the agent prints open in VSCode on click:
 ## Install
 
 ```bash
-dsh plugin --profile web add /path/to/dsh-open-in-vscode
+dsh plugin --profile web add zhili-wang/dsh-open-in-vscode
 ```
 
 Restart `dsh web` to load the plugin. The package ships its own bundle layer, so installing is enough — no manual profile editing.
