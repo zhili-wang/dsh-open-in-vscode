@@ -12,6 +12,9 @@
     "./package.json": "./package.json"
   },
   "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "inject": [
@@ -46,6 +49,7 @@
   "homepage": "https://github.com/wangzl/dsh-open-in-vscode#readme",
   "bugs": "https://github.com/wangzl/dsh-open-in-vscode/issues",
   "files": [
+    "cordis.patch.yml",
     "lib/index.js",
     "lib/client.js"
   ],

@@ -1,65 +1,65 @@
 # dsh-open-in-vscode
 
-[English](README.md) | [中文](README.zh.md)
+中文 | [English](README.en.md)
 
-A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh) Web plugin that bridges the browser GUI and VSCode:
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）Web 插件：把浏览器 GUI 与 VSCode 打通。
 
-- **Sidebar workspace menu** — the workspace row's `...` menu gains an **Open in VSCode** entry. If VSCode already has the project open, its window is focused; otherwise a new window opens the project.
-- **Chat file references** — file paths the agent prints (inline file mentions, produced-file chips, tool-row open buttons) open in VSCode instead of the OS default app. When the owning project isn't open yet, its window opens first, then the file is revealed — with `:line[:column]` jump support. Any failure falls back to the native opener, so a missing VSCode never breaks a click.
+## 功能
 
-## How it works
+### 工作区一键打开
 
-dsh plugins are dual-face cordis packages: a node half running inside the host process and a browser half served to the Web UI.
+侧边栏工作区行的 `...` 菜单新增「在 VSCode 中打开」：
 
-| Surface | Mechanism |
-|---|---|
-| Workspace menu entry | The browser half augments the sidebar DOM (the workspace menu has no slot extension point) and calls a loopback-only RPC channel exposed by the node half |
-| Chat file clicks | The node half wraps `ctx.apiProxy.host.openPath`, rerouting every chat-surface file-open gesture to the VSCode CLI (`code <root> --goto <file>:<line>:<col>`), falling back to the original native opener on failure |
-| Window reuse | Delegated to VSCode itself: `code <folder>` focuses the window that already has the folder, or opens a new one |
+- VSCode 已打开该项目 → 直接唤起（聚焦）对应窗口；
+- 未打开 → 新开窗口打开项目。
 
-The RPC channel is loopback-only (same trust tier as the gateway's privileged `host.openPath`), and every spawn uses array argv — no shell.
+### 对话内文件跳转
 
-## Install
+对话中 DSH 输出的文件路径，点击即在 VSCode 中打开：
+
+- 支持收尾正文的行内文件引用、产物文件 chip、工具行打开按钮；
+- 所属项目未在 VSCode 打开时，先打开项目窗口，再定位到文件；
+- 支持 `文件:行:列` 精确跳转；
+- 找不到 VSCode 或打开失败时，自动回退为系统默认打开方式，点击永不失效。
+
+## 安装
 
 ```bash
 dsh plugin --profile web add /path/to/dsh-open-in-vscode
 ```
 
-Then append to `~/.dsh/profiles/web/cordis.patch.yml`:
+重启 `dsh web` 生效。插件自带 bundle 层，安装即激活，无需手动编辑配置。
+
+如需覆盖默认配置（如指定编辑器路径），在 `~/.dsh/profiles/web/cordis.patch.yml` 追加：
 
 ```yaml
-- insert:
-    - id: vscode
-      name: 'dsh-open-in-vscode'
-      # config:
-      #   command: /Applications/Visual Studio Code.app/Contents/Resources/app/bin/code
-      #   rerouteOpenPath: true
+- id: vscode
+  config:
+    command: /Applications/Visual Studio Code.app/Contents/Resources/app/bin/code
 ```
 
-Restart `dsh web` to load the plugin.
+## 编辑器探测顺序
 
-## Editor resolution order
+1. 配置 `command`（显式覆盖）；
+2. macOS：`/Applications/Visual Studio Code.app/.../bin/code`（含 `~/Applications`）；
+3. PATH 中的 `code`——指向其他编辑器（如 Cursor）的同名 shim 会被跳过。
 
-1. `config.command` (explicit override);
-2. macOS: `/Applications/Visual Studio Code.app/.../bin/code` (including `~/Applications`);
-3. `code` on PATH — shims belonging to other editors (e.g. Cursor) are skipped.
+均失败时所有手势回退为系统默认打开行为。
 
-If none is found, every gesture falls back to the system default opener.
+## 配置
 
-## Configuration
-
-| Key | Default | Description |
+| 键 | 默认值 | 说明 |
 |---|---|---|
-| `command` | auto-detected | Absolute path of the VSCode `code` CLI |
-| `rerouteOpenPath` | `true` | Reroute chat-surface file opens (`host.openPath`) to VSCode |
+| `command` | 自动探测 | VSCode `code` CLI 的绝对路径 |
+| `rerouteOpenPath` | `true` | 是否把对话内文件打开改走 VSCode |
 
-## Known limitations
+## 已知限制
 
-- The menu injection relies on the current sidebar DOM structure; an upstream redesign silently disables the menu entry (everything else keeps working).
-- Clickable file references follow the stock vocabulary: files produced in the current turn (exact path or unique basename), plus tool-row open buttons.
-- Two workspaces with identical titles are ambiguous — no menu entry is injected for them.
-- Remote deployments (browser and host on different machines) are out of scope: the RPC channel is loopback-only by design.
+- 菜单注入依赖当前侧边栏 DOM 结构；上游改版会让菜单项静默失效（不影响其他功能）。
+- 可点击的文件引用沿用官方词表：本轮产出文件（精确路径或唯一 basename），外加工具行打开按钮。
+- 两个工作区标题完全相同时无法区分，不注入菜单项。
+- 仅面向本机部署（浏览器与 host 同机）。
 
-## License
+## 开源协议
 
 [MIT](LICENSE) © Alex
